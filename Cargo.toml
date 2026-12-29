@@ -1,0 +1,22 @@
+[package]
+name = "port-cleaner"
+version = "0.2.0"
+edition = "2021"
+authors = ["Techno Afandi <https://technoafandi.com/>"]
+description = "Finds GTA VI launcher leftovers and cleans caches, pipelines and logs safely"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.29.1", default-features = false, features = ["default_fonts", "glow"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+walkdir = "2.5"
+trash = "5.1"
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
